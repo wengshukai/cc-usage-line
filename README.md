@@ -63,7 +63,7 @@ cp cc-usage-line/statusline.py ~/.claude/
 ## 验证安装
 
 ```bash
-echo '{}' | python ~/.claude/statusline.py
+echo '{}' | python3 ~/.claude/statusline.py
 ```
 
 - 输出 `[Unknown]` → 安装成功（正式使用时显示真实数据）

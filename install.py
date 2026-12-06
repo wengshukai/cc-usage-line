@@ -41,9 +41,10 @@ def main():
         print(f"[√] 已备份原配置 -> {SETTINGS}.bak")
 
     # 4. 写入 statusLine 配置（正斜杠路径，与 Claude Code 惯例一致）
+    script_path = DST.replace("\\", "/")
     settings["statusLine"] = {
         "type": "command",
-        "command": "python " + DST.replace("\\", "/"),
+        "command": f'"{sys.executable}" "{script_path}"',
     }
     with open(SETTINGS, "w", encoding="utf-8") as f:
         json.dump(settings, f, indent=2, ensure_ascii=False)
